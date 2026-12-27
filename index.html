@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="bbyFpd_nKAU9lwNKZabPUl0rjxqBhdmuZWULqgstwCY" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chandan Techlab - Saini Racing 3D डाउनलोड करें</title>
-<meta name="description" content="Chandan Techlab से Saini Racing 3D कार गेम की APK डाउनलोड करें">
+<title>Chandan Techlab - Android Apps और Games डाउनलोड करें</title>
+<meta name="description" content="Chandan Techlab से Android गेम्स और ऐप्स डाउनलोड करें, जैसे Saini Racing 3D">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="canonical" href="https://chandan7767.github.io/">
+<meta property="og:site_name" content="Chandan Techlab">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Chandan Techlab","url":"https://chandan7767.github.io/"}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Roboto,system-ui,sans-serif;background:#131314;color:#e3e3e3;padding-bottom:84px}
@@ -45,10 +49,28 @@ nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
 nav i{padding:3px 18px;border-radius:18px;height:32px}
 nav .on{color:#7fcfff}
 nav .on i{background:#004a77}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.top img{width:34px;height:34px}
+.top b{flex:1;font-size:20px}
+.top button{font-size:24px;padding:4px 8px}
+.panel{position:fixed;inset:0;background:#000a;z-index:5}
+.drawer{width:260px;height:100%;background:#1e1f20;padding:20px}
+.drawer button{display:block;width:100%;text-align:left;padding:14px 4px;font-size:17px}
+.box{max-width:440px;margin:6vh auto;background:#1e1f20;border-radius:18px;padding:20px;max-height:86vh;overflow:auto}
+.box input,.box select,.box textarea{display:block;width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;border:1px solid #5f6063;background:#131314;color:#fff;font:inherit}
+.box label{font-size:13px;color:#c4c7c5}
+.box .install{border:0;width:100%;margin-top:8px}
+.box .close{float:right;font-size:22px}
 </style>
 </head>
 <body>
 <main id="home">
+  <div class="top">
+    <button id="menuBtn" aria-label="Menu">☰</button>
+    <img src="logo.svg" alt="Chandan Techlab लोगो">
+    <b>Chandan Techlab</b>
+    <button id="userBtn" aria-label="Login">⚙️</button>
+  </div>
   <div class="head">
     <button id="reset" aria-label="Back"></button>
     <input id="q" placeholder="Search apps & games" aria-label="Search">
@@ -60,9 +82,48 @@ nav .on i{background:#004a77}
 <main id="page" hidden></main>
 <nav id="nav"></nav>
 
+<div class="panel" id="menu" hidden>
+  <div class="drawer">
+    <button data-tab="All">🏠 Home</button>
+    <button data-tab="Games">🎮 Games</button>
+    <button data-tab="Apps">📱 Apps</button>
+    <button id="addBtn">➕ Add new app</button>
+  </div>
+</div>
+
+<div class="panel" id="loginBox" hidden>
+  <form class="box" id="loginForm">
+    <button type="button" class="close">✕</button>
+    <h3>⚙️ Admin Login</h3>
+    <p class="muted" id="who"></p><br>
+    <label>GitHub Token<input type="password" id="token" autocomplete="off"></label>
+    <label><input type="checkbox" id="remember" style="display:inline;width:auto"> इस फ़ोन पर याद रखें</label>
+    <button class="install">Login</button>
+    <button type="button" class="chip" id="logout" style="margin-top:12px">Logout</button>
+  </form>
+</div>
+
+<div class="panel" id="addBox" hidden>
+  <form class="box" id="addForm">
+    <button type="button" class="close">✕</button>
+    <h3>➕ नया ऐप / गेम</h3><br>
+    <label>नाम<input name="name" required></label>
+    <label>प्रकार<select name="cat"><option>Games</option><option>Apps</option></select></label>
+    <label>श्रेणी (Racing, Tools...)<input name="genre" required></label>
+    <label>वर्ज़न<input name="version" value="1.0" required></label>
+    <label>Android<input name="android" value="7+" required></label>
+    <label>विवरण<textarea name="about" rows="3" required></textarea></label>
+    <label>आइकन<input type="file" name="icon" accept="image/*" required></label>
+    <label>स्क्रीनशॉट (एक या ज़्यादा)<input type="file" name="shots" accept="image/*" multiple required></label>
+    <label>APK फ़ाइल (25 MB तक)<input type="file" name="apk" accept=".apk" required></label>
+    <button class="install" id="publish">Publish</button>
+    <p class="muted" id="status"></p>
+  </form>
+</div>
+
 <script>
-// नया ऐप जोड़ना हो तो इस लिस्ट में एक और { ... }, जोड़ें
-const apps = [
+// apps.json न मिले तो यही लिस्ट दिखेगी
+let apps = [
 {
   id: "saini-racing",
   name: "Saini Racing 3D",
@@ -91,6 +152,11 @@ const icon = {
   next: "M4 12h16M13 5l7 7-7 7"
 };
 let tab = "All";
+const REPO = "https://api.github.com/repos/chandan7767/chandan7767.github.io";
+const esc = v => String(v).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
+const clean = a => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, Array.isArray(v) ? v.map(esc) : esc(v)]));
+let token = "";
+try { token = localStorage.getItem("token") || sessionStorage.getItem("token") || ""; } catch {}
 
 const store = {
   get() { try { return JSON.parse(localStorage.getItem("wish")) || []; } catch { return []; } },
@@ -100,7 +166,7 @@ const store = {
 function showList() {
   const s = $("q").value.toLowerCase();
   const wish = store.get();
-  const found = apps.filter(a => a.name.toLowerCase().includes(s) &&
+  const found = apps.map(clean).filter(a => a.name.toLowerCase().includes(s) &&
     (tab === "All" || a.cat === tab || (tab === "Wishlist" && wish.includes(a.id))));
   $("list").innerHTML = found.map(a => `
     <a class="row" href="#${a.id}">
@@ -119,7 +185,7 @@ function showList() {
 }
 
 function route() {
-  const a = apps.find(x => "#" + x.id === location.hash);
+  const a = apps.map(clean).find(x => "#" + x.id === location.hash);
   $("home").hidden = !!a;
   $("page").hidden = !a;
   if (!a) return showList();
@@ -127,7 +193,7 @@ function route() {
   $("page").innerHTML = `
     <div class="hero" style="background-image:url('${a.shots[0]}')">
       <a class="back" href="#" aria-label="Back">${svg(icon.back)}</a>
-      <div class="shade"><p>${a.genre} Games</p><h1>${a.name}</h1></div>
+      <div class="shade"><p>${a.genre} ${a.cat}</p><h1>${a.name}</h1></div>
     </div>
     <div class="pad">
       <div class="info">
@@ -143,9 +209,10 @@ function route() {
     </div>
     <div class="shots">${a.shots.map(s => `<img src="${s}" alt="${a.name}">`).join("")}</div>
     <div class="pad">
-      <div class="title"><b>About this game</b>${svg(icon.next)}</div>
+      <div class="title"><b>About this ${a.cat === "Games" ? "game" : "app"}</b>${svg(icon.next)}</div>
       <p class="big">${a.about}</p>
       <div class="tags">${a.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+      ${token ? `<br><button class="chip" data-del="${a.id}">🗑️ यह ऐप हटाएँ</button>` : ""}
     </div>`;
 }
 
@@ -153,6 +220,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]");
   const w = e.target.closest("[data-wish]");
   if (t) {
+    $("menu").hidden = true;
     tab = t.dataset.tab;
     history.replaceState(null, "", location.pathname);
     route();
@@ -164,6 +232,120 @@ document.addEventListener("click", e => {
     route();
   }
 });
+// ---- मेन्यू, लॉगिन, नया ऐप ----
+function openLogin() {
+  $("who").textContent = token ? "आप लॉगिन हैं ✅" : "सिर्फ़ वेबसाइट के मालिक के लिए";
+  $("menu").hidden = true;
+  $("loginBox").hidden = false;
+}
+async function gh(path, options = {}) {
+  const r = await fetch(REPO + path, { cache: "no-store", ...options,
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+  if (!r.ok) throw Object.assign(new Error("GitHub error " + r.status), { status: r.status });
+  return r.json();
+}
+const toBase64 = blob => new Promise((ok, fail) => {
+  const f = new FileReader();
+  f.onload = () => ok(f.result.split(",")[1]);
+  f.onerror = fail;
+  f.readAsDataURL(blob);
+});
+const put = (path, content, sha) => gh("/contents/" + path, {
+  method: "PUT", body: JSON.stringify({ message: "Update " + path, content, sha }) });
+
+async function saveList(change) {
+  let list = apps, sha;
+  try {
+    const f = await gh("/contents/apps.json");
+    sha = f.sha;
+    list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, "")), c => c.charCodeAt(0))));
+  } catch (e) { if (e.status !== 404) throw e; }
+  list = change(list);
+  await put("apps.json", await toBase64(new Blob([JSON.stringify(list, null, 2)])), sha);
+  apps = list;
+}
+
+$("menuBtn").onclick = () => $("menu").hidden = false;
+$("userBtn").onclick = openLogin;
+$("addBtn").onclick = () => {
+  if (!token) return openLogin();
+  $("menu").hidden = true;
+  $("addBox").hidden = false;
+};
+document.querySelectorAll(".panel").forEach(p => p.addEventListener("click", e => {
+  if (e.target === p || e.target.closest(".close")) p.hidden = true;
+}));
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  token = $("token").value.trim();
+  try {
+    const repo = await gh("");
+    if (!repo.permissions || !repo.permissions.push) throw new Error();
+    try { ($("remember").checked ? localStorage : sessionStorage).setItem("token", token); } catch {}
+    $("token").value = "";
+    $("who").textContent = "लॉगिन हो गया ✅";
+  } catch {
+    token = "";
+    $("who").textContent = "❌ Token गलत है या उसमें अनुमति नहीं है";
+  }
+};
+$("logout").onclick = () => {
+  token = "";
+  try { localStorage.removeItem("token"); sessionStorage.removeItem("token"); } catch {}
+  $("who").textContent = "लॉगआउट हो गया";
+  route();
+};
+
+$("addForm").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target.elements;
+  const apk = form.apk.files[0];
+  const say = m => $("status").textContent = m;
+  if (apk.size > 25 * 1024 * 1024) return say("❌ APK 25 MB से बड़ी है");
+  $("publish").disabled = true;
+  try {
+    const name = form.name.value.trim();
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "app-" + Date.now();
+    const dir = `apps/${id}-${Date.now()}`;
+    const upload = async (file, base) => {
+      const path = `${dir}/${base}.${file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g, "")}`;
+      say("अपलोड हो रहा है: " + base);
+      await put(path, await toBase64(file));
+      return path;
+    };
+    const icon = await upload(form.icon.files[0], "icon");
+    const shots = [];
+    for (const [i, f] of [...form.shots.files].entries()) shots.push(await upload(f, "shot" + (i + 1)));
+    const apkPath = await upload(apk, id);
+    const genre = form.genre.value.trim();
+    const item = { id, name, cat: form.cat.value, genre, tagline: genre,
+      size: apk.size < 1048576 ? Math.round(apk.size / 1024) + " KB" : (apk.size / 1048576).toFixed(1) + " MB",
+      version: form.version.value, android: form.android.value, icon, shots, apk: apkPath,
+      about: form.about.value, tags: [genre] };
+    say("लिस्ट अपडेट हो रही है...");
+    await saveList(list => [item, ...list.filter(a => a.id !== id)]);
+    e.target.reset();
+    showList();
+    say("✅ जुड़ गया! 1–2 मिनट में वेबसाइट पर दिखेगा");
+  } catch (err) {
+    say("❌ नहीं हो पाया: " + err.message);
+  }
+  $("publish").disabled = false;
+};
+
+document.addEventListener("click", async e => {
+  const d = e.target.closest("[data-del]");
+  if (!d || !confirm("इस ऐप को लिस्ट से हटाएँ?")) return;
+  try {
+    await saveList(list => list.filter(a => a.id !== d.dataset.del));
+    location.hash = "";
+  } catch (err) { alert(err.message); }
+});
+
+fetch("apps.json?" + Date.now()).then(r => r.ok ? r.json() : null)
+  .then(list => { if (list) { apps = list; route(); } }).catch(() => {});
+
 $("reset").innerHTML = svg(icon.back);
 $("find").innerHTML = svg(icon.search);
 $("reset").onclick = () => { $("q").value = ""; tab = "All"; showList(); };
