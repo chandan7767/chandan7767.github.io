@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pen-fighting",
+    "name": "Pen fighting",
+    "cat": "Games",
+    "genre": "Fighting",
+    "tagline": "Fighting",
+    "size": "794 KB",
+    "version": "1.0",
+    "android": "7+",
+    "icon": "apps/pen-fighting-1798360595526/icon.png",
+    "shots": [
+      "apps/pen-fighting-1798360595526/shot1.jpg",
+      "apps/pen-fighting-1798360595526/shot2.jpg",
+      "apps/pen-fighting-1798360595526/shot3.jpg"
+    ],
+    "apk": "apps/pen-fighting-1798360595526/pen-fighting.apk",
+    "about": "Flick your pen, knock your rival off the desk and win the ultimate Pen Fight!\n\nFull description:\n\nBring back the classic classroom battle! Pen Fight turns your phone into a school desk. Drag anywhere, pull back and release to flick your pen into your opponent. Aim well and control your power.\n\nFeatures:\n\n• 🤖 Play against the AI\n• 👥 Play with friends\n• 🖊️ A collection of pens, including Gel Pen, Fountain Pen, Golden Dragon and Cyber Laser\n• 🛠️ Modify your pen with new colours and grips\n• 🎨 Desk themes such as Classic Oak, Green Chalkboard and Neon Slate\n• 🪙 A coin system\n• 📶 Works offline\n\nAre you the champion of the desk? Download now and start the fight! 🔥",
+    "tags": [
+      "Fighting"
+    ]
+  },
+  {
+    "id": "saini-racing",
+    "name": "Saini Racing 3D",
+    "cat": "Games",
+    "genre": "Racing",
+    "tagline": "Race, dodge traffic and collect coins",
+    "size": "237 KB",
+    "version": "1.1",
+    "android": "7+",
+    "icon": "icon.png",
+    "shots": [
+      "screenshot1.png",
+      "screenshot2.png"
+    ],
+    "apk": "https://github.com/chandan7767/chandan7767.github.io/releases/download/V1.0/SainiRacing3D.apk",
+    "about": "Saini Racing 3D एक हाईवे कार रेसिंग गेम है। ट्रैफ़िक से बचें, कॉइन जमा करें और नई कारें खरीदें।",
+    "tags": [
+      "Single player",
+      "Racing"
+    ]
+  }
+]
