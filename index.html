@@ -247,7 +247,7 @@ async function gh(path, options = {}) {
 const toBase64 = blob => new Promise((ok, fail) => {
   const f = new FileReader();
   f.onload = () => ok(f.result.split(",")[1]);
-  f.onerror = fail;
+    f.onerror = () => fail(new Error("फ़ाइल पढ़ी नहीं गई: " + blob.name));
   f.readAsDataURL(blob);
 });
 const put = (path, content, sha) => gh("/contents/" + path, {
