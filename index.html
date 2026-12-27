@@ -6,24 +6,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandan Techlab - Saini Racing 3D डाउनलोड करें</title>
 <meta name="description" content="Chandan Techlab से Saini Racing 3D कार गेम की APK डाउनलोड करें">
-<style>
-body{font-family:sans-serif;margin:0;padding:16px;background:#f4f4f4;color:#222}
-input{width:100%;padding:12px;box-sizing:border-box}
-.app{background:#fff;padding:16px;margin-top:12px;border-radius:10px}
-a{display:inline-block;background:#1a73e8;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none}
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f2f4f7;color:#1f2430}
+header{background:#1a73e8;color:#fff;padding:16px}
+header h1{font-size:22px;margin-bottom:12px}
+#q{width:100%;padding:13px 16px;border:0;border-radius:24px;font-size:16px}
+main{max-width:700px;margin:auto;padding:14px}
+.app{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0002}
+.top{display:flex;gap:14px;align-items:center}
+.top img{width:76px;height:76px;border-radius:18px}
+h2{font-size:20px}
+.muted{color:#6b7280;font-size:13px;margin-top:4px}
+.btn{display:block;text-align:center;background:#22a447;color:#fff;font-weight:bold;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:14px 0}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.shots img{height:220px;border-radius:12px}
+h3{font-size:16px;margin:12px 0 6px}
+li{margin-left:20px;line-height:1.7}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
-<h1>Chandan Techlab</h1>
-<input id="q" placeholder="ऐप खोजें...">
+<header>
+  <h1>📲 Chandan Techlab</h1>
+  <input id="q" placeholder="ऐप या गेम खोजें...">
+</header>
+<main>
 
-<div class="app">
-  <h2>🏎️ Saini Racing 3D</h2>
-  <p>3D हाईवे कार रेसिंग गेम। ट्रैफ़िक से बचें, कॉइन जमा करें और नई कारें खरीदें।</p>
-  <p>Version 1.0 • 197 KB • Android 7+</p>
-  <a href="https://github.com/chandan7767/chandan7767.github.io/releases/download/V1.0/SainiRacing3D.apk">⬇ Download APK</a>
-</div>
+<article class="app">
+  <div class="top">
+    <img src="icon.png" alt="Saini Racing 3D आइकन">
+    <div>
+      <h2>Saini Racing 3D</h2>
+      <p class="muted">Chandan Techlab • रेसिंग गेम</p>
+      <p class="muted">Version 1.0 • 197 KB • Android 7+</p>
+    </div>
+  </div>
+  <a class="btn" href="https://github.com/chandan7767/chandan7767.github.io/releases/download/V1.0/SainiRacing3D.apk">⬇ Download APK</a>
+  <div class="shots">
+    <img src="screenshot1.png" alt="Saini Racing 3D हाईवे रेस">
+    <img src="screenshot2.png" alt="Saini Racing 3D कार और कंट्रोल">
+  </div>
+  <h3>गेम के बारे में</h3>
+  <p>Saini Racing 3D एक हाईवे कार रेसिंग गेम है। ट्रैफ़िक से बचें, कॉइन जमा करें और नई कारें खरीदें।</p>
+  <h3>खासियतें</h3>
+  <ul>
+    <li>नाइट्रो, ब्रेक और स्टीयरिंग कंट्रोल</li>
+    <li>कार का रंग और रिम बदलें</li>
+    <li>बटन अपनी पसंद की जगह पर लगाएँ</li>
+  </ul>
+</article>
 
+</main>
+<footer>© Chandan Techlab</footer>
 <script>
 q.oninput=()=>document.querySelectorAll('.app').forEach(a=>
 a.hidden=!a.textContent.toLowerCase().includes(q.value.toLowerCase()));
