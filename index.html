@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandan Techlab - ऐप डाउनलोड करें</title>
+<meta name="description" content="Chandan Techlab से ऐप और गेम डाउनलोड करें">
+<style>
+body{font-family:sans-serif;margin:0;padding:16px;background:#f4f4f4;color:#222}
+input{width:100%;padding:12px;box-sizing:border-box}
+.app{background:#fff;padding:16px;margin-top:12px;border-radius:10px}
+a{display:inline-block;background:#1a73e8;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Chandan Techlab</h1>
+<input id="q" placeholder="ऐप खोजें...">
+
+<div class="app">
+  <h2>मेरा पहला गेम</h2>
+  <p>गेम के बारे में जानकारी यहाँ लिखें।</p>
+  <a href="APK_LINK">Download</a>
+</div>
+
+<script>
+q.oninput=()=>document.querySelectorAll('.app').forEach(a=>
+a.hidden=!a.textContent.toLowerCase().includes(q.value.toLowerCase()));
+</script>
+</body>
+</html>
