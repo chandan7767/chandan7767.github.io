@@ -2,66 +2,106 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-  <meta name="google-site-verification" content="bbyFpd_nKAU9lwNKZabPUl0rjxqBhdmuZWULqgstwCY" />
+<meta name="google-site-verification" content="bbyFpd_nKAU9lwNKZabPUl0rjxqBhdmuZWULqgstwCY" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandan Techlab - Saini Racing 3D डाउनलोड करें</title>
 <meta name="description" content="Chandan Techlab से Saini Racing 3D कार गेम की APK डाउनलोड करें">
-  <style>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#f2f4f7;color:#1f2430}
-header{background:#1a73e8;color:#fff;padding:16px}
-header h1{font-size:22px;margin-bottom:12px}
-#q{width:100%;padding:13px 16px;border:0;border-radius:24px;font-size:16px}
-main{max-width:700px;margin:auto;padding:14px}
-.app{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0002}
-.top{display:flex;gap:14px;align-items:center}
-.top img{width:76px;height:76px;border-radius:18px}
-h2{font-size:20px}
-.muted{color:#6b7280;font-size:13px;margin-top:4px}
-.btn{display:block;text-align:center;background:#22a447;color:#fff;font-weight:bold;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:14px 0}
-.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-.shots img{height:220px;border-radius:12px}
-h3{font-size:16px;margin:12px 0 6px}
-li{margin-left:20px;line-height:1.7}
-footer{text-align:center;color:#6b7280;font-size:13px;padding:20px}
+body{font-family:system-ui,sans-serif;background:#131314;color:#e3e3e3}
+main,header{max-width:700px;margin:auto;padding:16px}
+a{color:inherit;text-decoration:none}
+h1{font-size:22px;margin-bottom:12px}
+#q{width:100%;padding:13px 18px;border:0;border-radius:26px;background:#2a2b2f;color:#fff;font-size:16px}
+.row{display:flex;gap:16px;padding:12px 0;align-items:center}
+.row img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.muted{color:#aaadb3;font-size:13px;margin-top:5px}
+.banner{position:relative;margin:-16px -16px 0;height:260px;background:center/cover;display:flex;align-items:flex-end}
+.banner div{width:100%;padding:60px 16px 12px;background:linear-gradient(transparent,#131314)}
+.banner h2{font-size:28px}
+.back{position:absolute;top:12px;left:12px;background:#0009;border-radius:50%;width:40px;height:40px;text-align:center;line-height:36px;font-size:24px}
+.info{display:flex;gap:28px;align-items:center;margin:14px 0;overflow-x:auto;text-align:center;white-space:nowrap}
+.info img{width:60px;height:60px;border-radius:12px}
+.btn{display:inline-block;background:#a8c7fa;color:#062e6f;font-weight:bold;padding:13px 52px;border-radius:30px}
+.shots{display:flex;gap:12px;overflow-x:auto;margin:20px 0}
+.shots img{height:190px;border-radius:14px}
+h3{margin:12px 0 8px}
+p{line-height:1.6}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tags span{border:1px solid #555;border-radius:8px;padding:7px 14px;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-  <h1>📲 Chandan Techlab</h1>
-  <input id="q" placeholder="ऐप या गेम खोजें...">
-</header>
-<main>
+<div id="home">
+  <header>
+    <h1>Chandan Techlab</h1>
+    <input id="q" placeholder="🔍 ऐप या गेम खोजें">
+  </header>
+  <main id="list"></main>
+</div>
+<main id="page" hidden></main>
 
-<article class="app">
-  <div class="top">
-    <img src="icon.png" alt="Saini Racing 3D आइकन">
-    <div>
-      <h2>Saini Racing 3D</h2>
-      <p class="muted">Chandan Techlab • रेसिंग गेम</p>
-      <p class="muted">Version 1.0 • 197 KB • Android 7+</p>
-    </div>
-  </div>
-  <a class="btn" href="https://github.com/chandan7767/chandan7767.github.io/releases/download/V1.0/SainiRacing3D.apk">⬇ Download APK</a>
-  <div class="shots">
-    <img src="screenshot1.png" alt="Saini Racing 3D हाईवे रेस">
-    <img src="screenshot2.png" alt="Saini Racing 3D कार और कंट्रोल">
-  </div>
-  <h3>गेम के बारे में</h3>
-  <p>Saini Racing 3D एक हाईवे कार रेसिंग गेम है। ट्रैफ़िक से बचें, कॉइन जमा करें और नई कारें खरीदें।</p>
-  <h3>खासियतें</h3>
-  <ul>
-    <li>नाइट्रो, ब्रेक और स्टीयरिंग कंट्रोल</li>
-    <li>कार का रंग और रिम बदलें</li>
-    <li>बटन अपनी पसंद की जगह पर लगाएँ</li>
-  </ul>
-</article>
-
-</main>
-<footer>© Chandan Techlab</footer>
 <script>
-q.oninput=()=>document.querySelectorAll('.app').forEach(a=>
-a.hidden=!a.textContent.toLowerCase().includes(q.value.toLowerCase()));
+// नया ऐप जोड़ना हो तो इस लिस्ट में एक और { ... }, जोड़ें
+const apps = [
+{
+  id: "saini-racing",
+  name: "Saini Racing 3D",
+  type: "Game • Racing",
+  size: "237 KB",
+  version: "1.1",
+  android: "7+",
+  icon: "icon.png",
+  shots: ["screenshot1.png", "screenshot2.png"],
+  apk: "https://github.com/chandan7767/chandan7767.github.io/releases/download/V1.0/SainiRacing3D.apk",
+  about: "Saini Racing 3D एक हाईवे कार रेसिंग गेम है। ट्रैफ़िक से बचें, कॉइन जमा करें और नई कारें खरीदें।",
+  tags: ["Single player", "Racing"]
+},
+];
+
+function showList() {
+  const s = q.value.toLowerCase();
+  list.innerHTML = apps.filter(a => a.name.toLowerCase().includes(s)).map(a => `
+    <a class="row" href="#${a.id}">
+      <img src="${a.icon}" alt="${a.name}">
+      <div>
+        <b>${a.name}</b>
+        <div class="muted">Chandan Techlab • ${a.type}</div>
+        <div class="muted">${a.size}</div>
+      </div>
+    </a>`).join("") || "<p>कोई ऐप नहीं मिला</p>";
+}
+
+function route() {
+  const a = apps.find(x => "#" + x.id === location.hash);
+  home.hidden = !!a;
+  page.hidden = !a;
+  if (!a) return;
+  page.innerHTML = `
+    <div class="banner" style="background-image:url('${a.shots[0]}')">
+      <a class="back" href="#" aria-label="वापस">←</a>
+      <div><p class="muted">${a.type}</p><h2>${a.name}</h2></div>
+    </div>
+    <div class="info">
+      <img src="${a.icon}" alt="">
+      <div><b>${a.size}</b><div class="muted">साइज़</div></div>
+      <div><b>${a.version}</b><div class="muted">वर्ज़न</div></div>
+      <div><b>${a.android}</b><div class="muted">Android</div></div>
+    </div>
+    <a class="btn" href="${a.apk}">डाउनलोड</a>
+    <div class="shots">${a.shots.map(s => `<img src="${s}" alt="${a.name}">`).join("")}</div>
+    <h3>गेम के बारे में</h3>
+    <p>${a.about}</p>
+    <div class="tags">${a.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    <h3>इंस्टॉल कैसे करें</h3>
+    <p>1. डाउनलोड दबाएँ<br>2. फ़ाइल खोलें<br>3. अनुमति देकर इंस्टॉल करें</p>`;
+  scrollTo(0, 0);
+}
+
+q.oninput = showList;
+onhashchange = route;
+showList();
+route();
 </script>
 </body>
 </html>
