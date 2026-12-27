@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="bbyFpd_nKAU9lwNKZabPUl0rjxqBhdmuZWULqgstwCY" />
@@ -8,38 +8,57 @@
 <meta name="description" content="Chandan Techlab से Saini Racing 3D कार गेम की APK डाउनलोड करें">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#131314;color:#e3e3e3}
-main,header{max-width:700px;margin:auto;padding:16px}
+body{font-family:Roboto,system-ui,sans-serif;background:#131314;color:#e3e3e3;padding-bottom:84px}
+main,.wrap{max-width:700px;margin:auto}
 a{color:inherit;text-decoration:none}
-h1{font-size:22px;margin-bottom:12px}
-#q{width:100%;padding:13px 18px;border:0;border-radius:26px;background:#2a2b2f;color:#fff;font-size:16px}
-.row{display:flex;gap:16px;padding:12px 0;align-items:center}
-.row img{width:72px;height:72px;border-radius:16px;object-fit:cover}
-.muted{color:#aaadb3;font-size:13px;margin-top:5px}
-.banner{position:relative;margin:-16px -16px 0;height:260px;background:center/cover;display:flex;align-items:flex-end}
-.banner div{width:100%;padding:60px 16px 12px;background:linear-gradient(transparent,#131314)}
-.banner h2{font-size:28px}
-.back{position:absolute;top:12px;left:12px;background:#0009;border-radius:50%;width:40px;height:40px;text-align:center;line-height:36px;font-size:24px}
-.info{display:flex;gap:28px;align-items:center;margin:14px 0;overflow-x:auto;text-align:center;white-space:nowrap}
-.info img{width:60px;height:60px;border-radius:12px}
-.btn{display:inline-block;background:#a8c7fa;color:#062e6f;font-weight:bold;padding:13px 52px;border-radius:30px}
-.shots{display:flex;gap:12px;overflow-x:auto;margin:20px 0}
-.shots img{height:190px;border-radius:14px}
-h3{margin:12px 0 8px}
-p{line-height:1.6}
-.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.tags span{border:1px solid #555;border-radius:8px;padding:7px 14px;font-size:13px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;align-items:center;gap:20px;padding:16px 20px}
+#q{flex:1;min-width:0;background:none;border:0;outline:0;color:#e3e3e3;font-size:19px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:6px 20px 14px}
+.chip{flex:none;border:1px solid #5f6063;border-radius:10px;padding:9px 16px;font-size:14px}
+.chip.on{background:#004a77;border-color:#004a77}
+.row{display:flex;gap:16px;padding:12px 20px}
+.row img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.row div{min-width:0}
+.muted{color:#c4c7c5;font-size:13px;margin-top:4px}
+.pill{display:inline-block;background:#282a2d;border-radius:12px;padding:3px 9px;margin-right:8px;font-size:12px}
+.hero{position:relative;height:300px;background:center/cover;display:flex;align-items:flex-end}
+.shade{width:100%;padding:100px 20px 8px;background:linear-gradient(transparent,#131314)}
+.shade p{color:#a8c7fa;font-weight:600}
+.shade h1{font-size:32px;line-height:1.2;margin-top:4px}
+.back{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:#0008;display:flex;align-items:center;justify-content:center}
+.pad{padding:0 20px}
+.info{display:flex;align-items:center;gap:28px;overflow-x:auto;margin:14px 0 22px;text-align:center;white-space:nowrap}
+.info img{width:56px;height:56px;border-radius:10px}
+.actions{display:flex;align-items:center;gap:24px}
+.install{background:#a8c7fa;color:#062e6f;font-weight:700;border-radius:30px;padding:14px 52px}
+.wish{display:flex;gap:8px;align-items:center;color:#a8c7fa;font-weight:600}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:28px 20px}
+.shots img{height:200px;border-radius:14px}
+.title{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.big{font-size:21px;line-height:1.5;margin:18px 0;color:#c4c7c5}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1e1f20;padding:10px 0}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}
+nav i{padding:3px 18px;border-radius:18px;height:32px}
+nav .on{color:#7fcfff}
+nav .on i{background:#004a77}
 </style>
 </head>
 <body>
-<div id="home">
-  <header>
-    <h1>Chandan Techlab</h1>
-    <input id="q" placeholder="🔍 ऐप या गेम खोजें">
-  </header>
-  <main id="list"></main>
-</div>
+<main id="home">
+  <div class="head">
+    <button id="reset" aria-label="Back"></button>
+    <input id="q" placeholder="Search apps & games" aria-label="Search">
+    <button id="find" aria-label="Search"></button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+</main>
 <main id="page" hidden></main>
+<nav id="nav"></nav>
 
 <script>
 // नया ऐप जोड़ना हो तो इस लिस्ट में एक और { ... }, जोड़ें
@@ -47,7 +66,9 @@ const apps = [
 {
   id: "saini-racing",
   name: "Saini Racing 3D",
-  type: "Game • Racing",
+  cat: "Games",
+  genre: "Racing",
+  tagline: "Race, dodge traffic and collect coins",
   size: "237 KB",
   version: "1.1",
   android: "7+",
@@ -59,48 +80,96 @@ const apps = [
 },
 ];
 
+const $ = id => document.getElementById(id);
+const svg = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const icon = {
+  back: "M20 12H4M11 5l-7 7 7 7",
+  search: "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21",
+  Games: "M7 8h10a5 5 0 0 1 0 10l-3-3h-4l-3 3A5 5 0 0 1 7 8M8 11v3M6.5 12.5h3M16 12h.1",
+  Apps: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  mark: "M6 3h12v18l-6-4-6 4z",
+  next: "M4 12h16M13 5l7 7-7 7"
+};
+let tab = "All";
+
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("wish")) || []; } catch { return []; } },
+  set(v) { try { localStorage.setItem("wish", JSON.stringify(v)); } catch {} }
+};
+
 function showList() {
-  const s = q.value.toLowerCase();
-  list.innerHTML = apps.filter(a => a.name.toLowerCase().includes(s)).map(a => `
+  const s = $("q").value.toLowerCase();
+  const wish = store.get();
+  const found = apps.filter(a => a.name.toLowerCase().includes(s) &&
+    (tab === "All" || a.cat === tab || (tab === "Wishlist" && wish.includes(a.id))));
+  $("list").innerHTML = found.map(a => `
     <a class="row" href="#${a.id}">
       <img src="${a.icon}" alt="${a.name}">
       <div>
         <b>${a.name}</b>
-        <div class="muted">Chandan Techlab • ${a.type}</div>
-        <div class="muted">${a.size}</div>
+        <div class="muted">Chandan Techlab • ${a.cat} • ${a.genre}</div>
+        <div class="muted"><i>${a.tagline}</i></div>
+        <div class="muted"><span class="pill">v${a.version}</span>${a.size}</div>
       </div>
-    </a>`).join("") || "<p>कोई ऐप नहीं मिला</p>";
+    </a>`).join("") || `<p class="row">कोई ऐप नहीं मिला</p>`;
+  $("chips").innerHTML = ["All", "Games", "Apps", "Wishlist"].map(t =>
+    `<button class="chip ${t === tab ? "on" : ""}" data-tab="${t}">${t}</button>`).join("");
+  $("nav").innerHTML = [["Games", "Games"], ["Apps", "Apps"], ["All", "Search"], ["Wishlist", "Wishlist"]].map(([t, label]) =>
+    `<button data-tab="${t}" class="${t === tab ? "on" : ""}"><i>${svg(icon[label] || icon[label === "Search" ? "search" : "mark"])}</i>${label}</button>`).join("");
 }
 
 function route() {
   const a = apps.find(x => "#" + x.id === location.hash);
-  home.hidden = !!a;
-  page.hidden = !a;
-  if (!a) return;
-  page.innerHTML = `
-    <div class="banner" style="background-image:url('${a.shots[0]}')">
-      <a class="back" href="#" aria-label="वापस">←</a>
-      <div><p class="muted">${a.type}</p><h2>${a.name}</h2></div>
+  $("home").hidden = !!a;
+  $("page").hidden = !a;
+  if (!a) return showList();
+  const saved = store.get().includes(a.id);
+  $("page").innerHTML = `
+    <div class="hero" style="background-image:url('${a.shots[0]}')">
+      <a class="back" href="#" aria-label="Back">${svg(icon.back)}</a>
+      <div class="shade"><p>${a.genre} Games</p><h1>${a.name}</h1></div>
     </div>
-    <div class="info">
-      <img src="${a.icon}" alt="">
-      <div><b>${a.size}</b><div class="muted">साइज़</div></div>
-      <div><b>${a.version}</b><div class="muted">वर्ज़न</div></div>
-      <div><b>${a.android}</b><div class="muted">Android</div></div>
+    <div class="pad">
+      <div class="info">
+        <img src="${a.icon}" alt="">
+        <div><b>${a.version}</b><div class="muted">Version</div></div>
+        <div><b>${a.android}</b><div class="muted">Android</div></div>
+        <div><b>${a.size}</b><div class="muted">Size</div></div>
+      </div>
+      <div class="actions">
+        <a class="install" href="${a.apk}">Install</a>
+        <button class="wish" data-wish="${a.id}">${svg(icon.mark)}${saved ? "In wishlist" : "Add to wishlist"}</button>
+      </div>
     </div>
-    <a class="btn" href="${a.apk}">डाउनलोड</a>
     <div class="shots">${a.shots.map(s => `<img src="${s}" alt="${a.name}">`).join("")}</div>
-    <h3>गेम के बारे में</h3>
-    <p>${a.about}</p>
-    <div class="tags">${a.tags.map(t => `<span>${t}</span>`).join("")}</div>
-    <h3>इंस्टॉल कैसे करें</h3>
-    <p>1. डाउनलोड दबाएँ<br>2. फ़ाइल खोलें<br>3. अनुमति देकर इंस्टॉल करें</p>`;
-  scrollTo(0, 0);
+    <div class="pad">
+      <div class="title"><b>About this game</b>${svg(icon.next)}</div>
+      <p class="big">${a.about}</p>
+      <div class="tags">${a.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+    </div>`;
 }
 
-q.oninput = showList;
-onhashchange = route;
-showList();
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]");
+  const w = e.target.closest("[data-wish]");
+  if (t) {
+    tab = t.dataset.tab;
+    history.replaceState(null, "", location.pathname);
+    route();
+    scrollTo(0, 0);
+  }
+  if (w) {
+    const id = w.dataset.wish, list = store.get();
+    store.set(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
+    route();
+  }
+});
+$("reset").innerHTML = svg(icon.back);
+$("find").innerHTML = svg(icon.search);
+$("reset").onclick = () => { $("q").value = ""; tab = "All"; showList(); };
+$("find").onclick = () => $("q").focus();
+$("q").oninput = showList;
+onhashchange = () => { route(); scrollTo(0, 0); };
 route();
 </script>
 </body>
