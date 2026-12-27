@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+<rect width="192" height="192" rx="44" fill="#0b57d0"/>
+<text x="96" y="104" font-family="Arial,sans-serif" font-size="82" font-weight="bold" fill="#fff" text-anchor="middle">CT</text>
+<path d="M96 120v30M82 138l14 14 14-14M62 166h68" stroke="#7fcfff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
